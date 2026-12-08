@@ -27,6 +27,9 @@ const CONFIG = {
   // Nome deste material (vai junto com cada lead, pra você saber de qual página ele veio)
   material: "material-gratis",
 
+  // De qual perfil é esta página (o Rastreamento do Chatz separa por perfil)
+  perfil: "dr.patrickcosta",
+
   // ---------- TOPO DA PÁGINA ----------
   titulo: "[Verbo no começo + o que a pessoa vai conseguir]",
   subtitulo: "[Uma frase dizendo o que a pessoa leva nesta página]",
@@ -340,6 +343,8 @@ const CONFIG = {
       if (qs.get(k) && !ck.searchParams.get(k)) ck.searchParams.set(k, qs.get(k));
     });
     if (!ck.searchParams.get("sck")) ck.searchParams.set("sck", "pagina-" + (campanha || "direto"));
+    // contato do Instagram (o Chatz manda chatz_c no link do direct): na Hotmart vai no xcod
+    if (qs.get("chatz_c") && !ck.searchParams.get("xcod")) ck.searchParams.set("xcod", qs.get("chatz_c"));
     $("ofBotao").href = ck.toString();
   } catch(e) { /* link do checkout ainda não preenchido */ }
 
@@ -361,7 +366,10 @@ const CONFIG = {
       origem: origem,
       utm_medium: qs.get("utm_medium") || "",
       utm_campaign: campanha,
-      utm_content: qs.get("utm_content") || ""
+      utm_content: qs.get("utm_content") || "",
+      perfil: CONFIG.perfil,
+      contact_id: qs.get("chatz_c") || null,
+      run_id: Number(qs.get("chatz_r")) || null
     };
 
     const naoConfigurado = CONFIG.supabaseUrl.indexOf("supabase.co") === -1;
