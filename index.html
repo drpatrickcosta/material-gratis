@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Material grátis | Dr. Patrick Costa</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  COMO EDITAR ESTA PÁGINA
+  Tudo o que você precisa mudar está no bloco CONFIG, logo abaixo,
+  aqui embaixo. Não precisa mexer no resto.
+  ============================================================
+-->
+<script>
+const CONFIG = {
+  // ---------- SUPABASE (onde os leads ficam guardados) ----------
+  // Pegue esses dois valores em: Supabase > Project Settings > API
+  supabaseUrl: "COLE_AQUI_A_PROJECT_URL",      // ex.: https://abcdefgh.supabase.co
+  supabaseKey: "COLE_AQUI_A_CHAVE_PUBLICA",    // a "anon public" ou "publishable" (NUNCA a service_role / secret)
+  tabela: "leads",
+
+  // Nome deste material (vai junto com cada lead, pra você saber de qual página ele veio)
+  material: "NOME_DO_MATERIAL",
+
+  // ---------- TOPO DA PÁGINA ----------
+  titulo: "[Verbo no começo + o que a pessoa vai conseguir]",
+  subtitulo: "[Uma frase dizendo o que a pessoa leva nesta página]",
+
+  // ---------- PASSOS ----------
+  // Cada passo tem título e texto. "copiar" é opcional: se tiver, vira uma caixa com botão de copiar.
+  // Pra adicionar passo, copie um bloco { ... }, cole embaixo e separe com vírgula.
+  passos: [
+    {
+      titulo: "[Título do passo 1]",
+      texto: "[Explicação curta do passo 1.]",
+      copiar: "[Texto, prompt ou lista que a pessoa vai copiar no passo 1]"
+    },
+    {
+      titulo: "[Título do passo 2]",
+      texto: "[Explicação curta do passo 2.]",
+      copiar: "[Texto, prompt ou lista do passo 2]"
+    },
+    {
+      titulo: "[Título do passo 3]",
+      texto: "[Explicação curta do passo 3. Este passo não tem caixa de copiar.]"
+    }
+  ],
+
+  // ---------- OFERTA NO FIM DA PÁGINA ----------
+  oferta: {
+    chamada: "Quer ver isso tudo em cirurgias reais?",
+    nome: "A Caixa-Preta do Cirurgião",
+    descricao: "Curso completo com vídeos de cirurgias reais, incluindo dentes anquilosados, teorias, planejamento, anestesias e suturas.",
+    bonus: "Bônus: frenectomia, gengivoplastia, tracionamento de dentes inclusos e outras cirurgias.",
+    preco: "R$ 597",
+    parcelas: "",                                  // ex.: "ou 12x de R$ ..." (deixe vazio se não quiser mostrar)
+    botao: "Quero entrar no curso",
+    link: "COLE_AQUI_O_LINK_DO_CHECKOUT"
+  },
+
+  // ---------- TEXTOS DO POP-UP ----------
+  popup: {
+    titulo: "Pra onde eu mando o material?",
+    texto: "Preenche aqui e o conteúdo libera na hora.",
+    aceite: "Concordo que meus dados sejam usados pra me enviar este material e novidades do Dr. Patrick Costa.",
+    botao: "Liberar o material"
+  }
+};
+</script>
+
+<style>
+  :root{
+    --preto:#0a0a0a; --preto2:#141414; --linha:#262626;
+    --branco:#ffffff; --cinza:#b5b5b5; --vermelho:#ff1515; --vermelho-esc:#c40f0f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--preto); color:var(--branco);
+    font-family:"Montserrat",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.55; min-height:100vh;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  body.travado{overflow:hidden}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+  /* topo */
+  header{padding:40px 0 28px;border-bottom:1px solid var(--linha)}
+  .logo{height:44px;width:auto;display:block;margin-bottom:22px}
+  .autor{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho);font-weight:700;margin-bottom:12px}
+  h1{font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.15;font-weight:800;letter-spacing:-.01em}
+  .sub{margin-top:14px;color:var(--cinza);font-size:1.02rem}
+
+  /* passos */
+  main{padding:32px 0 8px}
+  .passo{display:flex;gap:16px;padding:24px 0;border-bottom:1px solid var(--linha)}
+  .num{
+    flex:0 0 40px;height:40px;border-radius:50%;
+    background:var(--vermelho);color:var(--branco);font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:1.05rem;
+  }
+  .passo-corpo{flex:1;min-width:0}
+  .passo h2{font-size:1.15rem;font-weight:700;line-height:1.3;margin-bottom:6px}
+  .passo p{color:#d9d9d9;white-space:pre-line}
+  .caixa{margin-top:14px;background:var(--preto2);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+  .caixa pre{
+    padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;
+    white-space:pre-wrap;word-break:break-word;color:#eee;max-height:320px;overflow:auto;
+  }
+  .copiar{
+    width:100%;border:0;border-top:1px solid var(--linha);background:transparent;color:var(--branco);
+    font:600 .92rem "Montserrat",sans-serif;padding:13px;cursor:pointer;min-height:48px;
+  }
+  .copiar:active{background:#1d1d1d}
+  .copiar.ok{color:var(--vermelho)}
+
+  /* oferta */
+  .oferta{
+    margin:40px 0 48px;padding:28px 22px;border:2px solid var(--vermelho);border-radius:14px;
+    background:linear-gradient(180deg,#160606 0%,var(--preto) 100%);
+  }
+  .oferta .chamada{color:var(--vermelho);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+  .oferta h3{font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:12px}
+  .oferta p{color:#d9d9d9;margin-bottom:8px}
+  .preco{font-size:2rem;font-weight:800;margin:18px 0 2px}
+  .parcelas{color:var(--cinza);font-size:.95rem}
+  .btn{
+    display:block;width:100%;text-align:center;text-decoration:none;
+    background:var(--vermelho);color:var(--branco);font:800 1.02rem "Montserrat",sans-serif;
+    padding:17px 18px;border-radius:10px;border:0;cursor:pointer;margin-top:20px;min-height:54px;
+  }
+  .btn:active{background:var(--vermelho-esc)}
+  .btn[disabled]{background:#3a3a3a;color:#8a8a8a;cursor:not-allowed}
+  footer{padding:24px 0 40px;color:#6e6e6e;font-size:.78rem;text-align:center}
+
+  /* pop-up */
+  .fundo{
+    position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:50;
+    display:flex;align-items:flex-end;justify-content:center;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .fundo.escondido{display:none}
+  .modal{
+    width:100%;max-width:460px;background:var(--preto2);border:1px solid var(--linha);
+    border-radius:18px 18px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));
+    max-height:92vh;overflow:auto;
+  }
+  @media (min-width:600px){
+    .fundo{align-items:center}
+    .modal{border-radius:18px;padding:30px 26px}
+  }
+  .modal h2{font-size:1.35rem;font-weight:800;line-height:1.2;margin-bottom:6px}
+  .modal .dica{color:var(--cinza);font-size:.95rem;margin-bottom:18px}
+  .campo{margin-bottom:12px}
+  .campo label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:#ddd}
+  .campo input{
+    width:100%;font:500 16px "Montserrat",sans-serif; /* 16px evita zoom no iPhone */
+    padding:14px;border-radius:10px;border:1px solid #333;background:#0d0d0d;color:var(--branco);
+  }
+  .campo input:focus{outline:none;border-color:var(--vermelho)}
+  .aceite{display:flex;gap:12px;align-items:flex-start;margin:16px 0 4px;cursor:pointer}
+  .aceite input{flex:0 0 22px;width:22px;height:22px;margin-top:1px;accent-color:var(--vermelho);cursor:pointer}
+  .aceite span{font-size:.85rem;color:#cfcfcf;line-height:1.45}
+  .erro{color:#ff6b6b;font-size:.85rem;margin-top:10px;min-height:1.2em}
+</style>
+</head>
+<body class="travado">
+
+<!-- POP-UP -->
+<div class="fundo" id="fundo" role="dialog" aria-modal="true" aria-labelledby="popTitulo">
+  <form class="modal" id="form" novalidate>
+    <h2 id="popTitulo"></h2>
+    <p class="dica" id="popTexto"></p>
+
+    <div class="campo">
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" type="text" autocomplete="name" required>
+    </div>
+    <div class="campo">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+    </div>
+    <div class="campo">
+      <label for="whats">WhatsApp</label>
+      <input id="whats" name="whats" type="tel" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" required>
+    </div>
+
+    <label class="aceite">
+      <input type="checkbox" id="aceite">
+      <span id="popAceite"></span>
+    </label>
+
+    <button class="btn" id="enviar" type="submit" disabled></button>
+    <p class="erro" id="erro" aria-live="polite"></p>
+  </form>
+</div>
+
+<!-- CONTEÚDO -->
+<header>
+  <div class="wrap">
+    <!-- Coloque o PNG oficial do logo na mesma pasta com o nome logo.png -->
+    <img class="logo" src="logo.png" alt="" onerror="this.style.display='none'">
+    <div class="autor">Dr. Patrick Costa</div>
+    <h1 id="titulo"></h1>
+    <p class="sub" id="subtitulo"></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="passos"></div>
+</main>
+
+<section class="wrap">
+  <div class="oferta" id="oferta">
+    <div class="chamada" id="ofChamada"></div>
+    <h3 id="ofNome"></h3>
+    <p id="ofDesc"></p>
+    <p id="ofBonus"></p>
+    <div class="preco" id="ofPreco"></div>
+    <div class="parcelas" id="ofParcelas"></div>
+    <a class="btn" id="ofBotao" href="#" target="_blank" rel="noopener"></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Dr. Patrick Costa · A Caixa-Preta do Cirurgião</div>
+</footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const CHAVE_LIBERADO = "material_liberado_" + CONFIG.material;
+
+  // ----- monta textos -----
+  $("titulo").textContent = CONFIG.titulo;
+  $("subtitulo").textContent = CONFIG.subtitulo;
+  $("popTitulo").textContent = CONFIG.popup.titulo;
+  $("popTexto").textContent = CONFIG.popup.texto;
+  $("popAceite").textContent = CONFIG.popup.aceite;
+  $("enviar").textContent = CONFIG.popup.botao;
+
+  const o = CONFIG.oferta;
+  $("ofChamada").textContent = o.chamada;
+  $("ofNome").textContent = o.nome;
+  $("ofDesc").textContent = o.descricao;
+  $("ofBonus").textContent = o.bonus;
+  if (!o.bonus) $("ofBonus").remove();
+  $("ofPreco").textContent = o.preco;
+  $("ofParcelas").textContent = o.parcelas;
+  if (!o.parcelas) $("ofParcelas").remove();
+  $("ofBotao").textContent = o.botao;
+  $("ofBotao").href = o.link;
+
+  // ----- monta passos -----
+  const lista = $("passos");
+  CONFIG.passos.forEach((p, i) => {
+    const el = document.createElement("article");
+    el.className = "passo";
+    el.innerHTML =
+      '<div class="num">' + (i + 1) + '</div>' +
+      '<div class="passo-corpo"><h2></h2><p></p></div>';
+    el.querySelector("h2").textContent = p.titulo;
+    el.querySelector("p").textContent = p.texto;
+    if (p.copiar) {
+      const caixa = document.createElement("div");
+      caixa.className = "caixa";
+      caixa.innerHTML = '<pre></pre><button class="copiar" type="button">Copiar</button>';
+      caixa.querySelector("pre").textContent = p.copiar;
+      caixa.querySelector("button").addEventListener("click", e => copiar(p.copiar, e.currentTarget));
+      el.querySelector(".passo-corpo").appendChild(caixa);
+    }
+    lista.appendChild(el);
+  });
+
+  function copiar(texto, botao){
+    const feito = () => {
+      botao.textContent = "Copiado ✓"; botao.classList.add("ok");
+      setTimeout(() => { botao.textContent = "Copiar"; botao.classList.remove("ok"); }, 2000);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(feito).catch(() => copiaAntiga(texto) && feito());
+    } else if (copiaAntiga(texto)) { feito(); }
+  }
+  function copiaAntiga(texto){
+    const t = document.createElement("textarea");
+    t.value = texto; t.setAttribute("readonly", "");
+    t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, texto.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(t); return ok;
+  }
+
+  // ----- pop-up -----
+  function liberar(){
+    $("fundo").classList.add("escondido");
+    document.body.classList.remove("travado");
+  }
+  let jaLiberado = false;
+  try { jaLiberado = localStorage.getItem(CHAVE_LIBERADO) === "1"; } catch(e) {}
+  if (jaLiberado) liberar();
+
+  // máscara do WhatsApp: (21) 99999-9999
+  $("whats").addEventListener("input", e => {
+    let d = e.target.value.replace(/\D/g, "").slice(0, 11);
+    let r = d;
+    if (d.length > 2) r = "(" + d.slice(0,2) + ") " + d.slice(2);
+    if (d.length > 7) r = "(" + d.slice(0,2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    e.target.value = r;
+    validar();
+  });
+
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  function validar(){
+    const ok = $("nome").value.trim().length >= 2
+      && emailOk($("email").value.trim())
+      && $("whats").value.replace(/\D/g, "").length >= 10
+      && $("aceite").checked;
+    $("enviar").disabled = !ok;
+    return ok;
+  }
+  ["nome","email","aceite"].forEach(id => {
+    $(id).addEventListener("input", validar);
+    $(id).addEventListener("change", validar);
+  });
+
+  // rastreio: link do Chatz chega como ?utm_source=instagram&utm_medium=dm&utm_campaign=PALAVRA
+  const qs = new URLSearchParams(location.search);
+  const origem = qs.get("origem") || qs.get("utm_source") || "";
+  const campanha = qs.get("utm_campaign") || "";
+
+  // repassa UTMs + sck pro link do checkout, pra venda cair no post certo
+  try {
+    const ck = new URL(o.link);
+    ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(k => {
+      if (qs.get(k) && !ck.searchParams.get(k)) ck.searchParams.set(k, qs.get(k));
+    });
+    if (!ck.searchParams.get("sck")) ck.searchParams.set("sck", "pagina-" + (campanha || "direto"));
+    $("ofBotao").href = ck.toString();
+  } catch(e) { /* link do checkout ainda não preenchido */ }
+
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("erro").textContent = "";
+    if (!validar()) {
+      $("erro").textContent = !$("aceite").checked
+        ? "Marque a caixa de aceite pra liberar o material."
+        : "Confere se nome, e-mail e WhatsApp estão certos.";
+      return;
+    }
+    const lead = {
+      nome: $("nome").value.trim(),
+      email: $("email").value.trim().toLowerCase(),
+      whatsapp: $("whats").value.replace(/\D/g, ""),
+      aceite: true,
+      material: CONFIG.material,
+      origem: origem,
+      utm_medium: qs.get("utm_medium") || "",
+      utm_campaign: campanha,
+      utm_content: qs.get("utm_content") || ""
+    };
+
+    const naoConfigurado = CONFIG.supabaseUrl.indexOf("supabase.co") === -1;
+    if (naoConfigurado) {
+      console.warn("Supabase ainda não configurado. Lead NÃO foi salvo:", lead);
+      try { localStorage.setItem(CHAVE_LIBERADO, "1"); } catch(e) {}
+      liberar(); return;
+    }
+
+    const btn = $("enviar");
+    btn.disabled = true; btn.textContent = "Liberando...";
+    try {
+      const headers = {
+        "apikey": CONFIG.supabaseKey,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      };
+      // chaves antigas (anon, começam com eyJ) também vão no Authorization
+      if (CONFIG.supabaseKey.indexOf("eyJ") === 0) headers["Authorization"] = "Bearer " + CONFIG.supabaseKey;
+
+      const resp = await fetch(CONFIG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + CONFIG.tabela, {
+        method: "POST", headers: headers, body: JSON.stringify(lead)
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status + " " + await resp.text());
+      try { localStorage.setItem(CHAVE_LIBERADO, "1"); } catch(e) {}
+      liberar();
+    } catch(err) {
+      console.error(err);
+      $("erro").textContent = "Não consegui enviar agora. Confere sua internet e tenta de novo.";
+      btn.textContent = CONFIG.popup.botao;
+      validar();
+    }
+  });
+})();
+</script>
+</body>
+</html>
