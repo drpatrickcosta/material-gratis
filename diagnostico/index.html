@@ -314,7 +314,7 @@ var CONFIG = {
       sisos: "No siso, o que define a cirurgia é a leitura do raio-x antes de começar. Quando a estratégia está certa, o resto é execução.",
       restos: "Resto radicular parece simples e é onde muita gente mais sofre, porque cada raiz pede uma estratégia diferente.",
       intercorrencia: "Intercorrência quase sempre começa antes da cirurgia, numa estratégia que não previu o que podia dar errado. Quem planeja o caso já sabe o que fazer se acontecer.",
-      todas: "Extração é estratégia. Quando a estratégia está errada, tudo isso aparece junto: a raiz fratura, o dente não luxa, você fica sem saber se abre ou não, e o medo de dar alguma intercorrência só aumenta."
+      todas: "Extração é estratégia. Quando a estratégia está errada, a raiz fratura, o dente não luxa, você fica sem saber se abre ou não, e o medo de dar alguma intercorrência só aumenta."
     }[r3] || "";
     var como = {
       encaminha: "Você está encaminhando casos que poderia resolver.",
@@ -322,6 +322,7 @@ var CONFIG = {
       alguns: "Você já faz bem o básico, e o que te trava são os casos que precisam de técnicas específicas e adaptações diferentes dessas técnicas cirúrgicas.",
       evita: "Você está deixando os casos passarem antes mesmo de tentar."
     }[r2] || "";
+    if (r3 === "todas") como = "Você até faz o básico, mas quando o caso foge do básico, trava em tudo ao mesmo tempo.";
     document.getElementById("diag-p2").textContent = como;
     document.getElementById("diag-p3").textContent = trava;
     var conta = document.getElementById("diag-conta");
