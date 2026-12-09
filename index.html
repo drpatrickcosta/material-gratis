@@ -58,12 +58,12 @@ const CONFIG = {
   oferta: {
     chamada: "Quer ver isso tudo em cirurgias reais?",
     nome: "A Caixa-Preta do Cirurgião",
-    descricao: "Curso completo com vídeos de cirurgias reais, incluindo dentes anquilosados, teorias, planejamento, anestesias e suturas.",
+    descricao: "Curso completo com vídeos de cirurgias reais, incluindo dentes anquilosados, teorias, planejamento, anestesias e suturas. E acompanhamento individual comigo.",
     bonus: "Bônus: frenectomia, gengivoplastia, tracionamento de dentes inclusos e outras cirurgias.",
     preco: "R$ 597",
     parcelas: "",                                  // ex.: "ou 12x de R$ ..." (deixe vazio se não quiser mostrar)
     botao: "Quero entrar no curso",
-    link: "COLE_AQUI_O_LINK_DO_CHECKOUT"
+    link: "https://vendas.acaixapretadocirurgiao.com.br/n6p3hd8r/"
   },
 
   // ---------- TEXTOS DO POP-UP ----------
@@ -343,8 +343,11 @@ const CONFIG = {
       if (qs.get(k) && !ck.searchParams.get(k)) ck.searchParams.set(k, qs.get(k));
     });
     if (!ck.searchParams.get("sck")) ck.searchParams.set("sck", "pagina-" + (campanha || "direto"));
-    // contato do Instagram (o Chatz manda chatz_c no link do direct): na Hotmart vai no xcod
-    if (qs.get("chatz_c") && !ck.searchParams.get("xcod")) ck.searchParams.set("xcod", qs.get("chatz_c"));
+    // contato do Instagram (o Chatz manda chatz_c no link do direct): na Hotmart vai no xcod; na página de vendas, como chatz_c
+    if (qs.get("chatz_c")) {
+      const k = /hotmart\.com$/i.test(ck.hostname) ? "xcod" : "chatz_c";
+      if (!ck.searchParams.get(k)) ck.searchParams.set(k, qs.get("chatz_c"));
+    }
     $("ofBotao").href = ck.toString();
   } catch(e) { /* link do checkout ainda não preenchido */ }
 
