@@ -65,7 +65,9 @@ const CONFIG = {
   ],
 
   // ---------- OFERTA NO FIM DA PÁGINA ----------
+  // mostrar: false esconde esse bloco (ex.: quando ainda é cedo pra oferecer o curso)
   oferta: {
+    mostrar: true,
     chamada: "Quer ver isso tudo em cirurgias reais?",
     nome: "A Caixa-Preta do Cirurgião",
     descricao: "Curso completo com vídeos de cirurgias reais, incluindo dentes anquilosados, teorias, planejamento, anestesias e suturas. E acompanhamento individual comigo.",
@@ -266,6 +268,8 @@ const CONFIG = {
   $("enviar").textContent = CONFIG.popup.botao;
 
   const o = CONFIG.oferta;
+  if (!o || !o.mostrar) { $("oferta").parentElement.remove(); }
+  else {
   $("ofChamada").textContent = o.chamada;
   $("ofNome").textContent = o.nome;
   $("ofDesc").textContent = o.descricao;
@@ -276,6 +280,7 @@ const CONFIG = {
   if (!o.parcelas) $("ofParcelas").remove();
   $("ofBotao").textContent = o.botao;
   $("ofBotao").href = o.link;
+  }
 
   // ----- arquivo (PDF) -----
   const a = CONFIG.arquivo || {};
