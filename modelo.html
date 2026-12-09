@@ -34,6 +34,16 @@ const CONFIG = {
   titulo: "[Verbo no começo + o que a pessoa vai conseguir]",
   subtitulo: "[Uma frase dizendo o que a pessoa leva nesta página]",
 
+  // ---------- ARQUIVO (PDF/e-book) ----------
+  // Se o material for um arquivo, coloque o PDF na mesma pasta e preencha aqui. Deixe link vazio se não tiver arquivo.
+  arquivo: {
+    link: "",                       // ex.: "material.pdf" (arquivo na mesma pasta)
+    capa: "",                       // ex.: "capa.jpg" (opcional)
+    titulo: "",
+    texto: "",
+    botao: "Abrir o e-book"
+  },
+
   // ---------- PASSOS ----------
   // Cada passo tem título e texto. "copiar" é opcional: se tiver, vira uma caixa com botão de copiar.
   // Pra adicionar passo, copie um bloco { ... }, cole embaixo e separe com vírgula.
@@ -99,6 +109,13 @@ const CONFIG = {
   h1{font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.15;font-weight:800;letter-spacing:-.01em}
   .sub{margin-top:14px;color:var(--cinza);font-size:1.02rem}
 
+  /* arquivo */
+  .arquivo{display:flex;gap:18px;align-items:center;margin:28px 0 8px;padding:20px;border:1px solid var(--linha);border-radius:18px;background:var(--preto2)}
+  .arquivo img{width:110px;border-radius:8px;flex-shrink:0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .arquivo h2{font-size:1.15rem;font-weight:800;line-height:1.25;margin-bottom:6px}
+  .arquivo p{color:#d9d9d9;font-size:.95rem;margin-bottom:14px}
+  .arquivo .btn{display:inline-block;width:auto;padding:14px 22px;margin:0}
+  @media (max-width:520px){.arquivo{flex-direction:column;text-align:center}.arquivo img{width:150px}.arquivo .btn{width:100%}}
   /* passos */
   main{padding:32px 0 8px}
   .passo{display:flex;gap:16px;padding:24px 0;border-bottom:1px solid var(--linha)}
@@ -215,6 +232,7 @@ const CONFIG = {
 </header>
 
 <main>
+  <div class="wrap" id="arquivoBox"></div>
   <div class="wrap" id="passos"></div>
 </main>
 
@@ -258,6 +276,20 @@ const CONFIG = {
   if (!o.parcelas) $("ofParcelas").remove();
   $("ofBotao").textContent = o.botao;
   $("ofBotao").href = o.link;
+
+  // ----- arquivo (PDF) -----
+  const a = CONFIG.arquivo || {};
+  if (a.link) {
+    const box = document.createElement("div");
+    box.className = "arquivo";
+    box.innerHTML = (a.capa ? '<img alt="">' : "") + '<div><h2></h2><p></p><a class="btn" target="_blank" rel="noopener"></a></div>';
+    if (a.capa) box.querySelector("img").src = a.capa;
+    box.querySelector("h2").textContent = a.titulo || "";
+    box.querySelector("p").textContent = a.texto || "";
+    const bt = box.querySelector("a"); bt.textContent = a.botao || "Abrir"; bt.href = a.link;
+    if (!a.texto) box.querySelector("p").remove();
+    $("arquivoBox").appendChild(box);
+  }
 
   // ----- monta passos -----
   const lista = $("passos");
